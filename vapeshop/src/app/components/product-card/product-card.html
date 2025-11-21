@@ -1,0 +1,9 @@
+<div class="producto-card">
+  <div class="producto-img">
+    <img [src]="product.imagen" [alt]="product.nombre">
+  </div>
+  <h3>{{ product.nombre }}</h3>
+  <p>{{ product.descripcion }}</p>
+  <div class="precio">{{ product.precio | number:'1.0-0' }}</div>
+  <button class="btn" (click)="onBuy()">Comprar Ahora</button>
+</div>

@@ -1,0 +1,20 @@
+<div class="container" id="productos">
+  <h2 class="titulo-seccion">Nuestros Productos</h2>
+  
+  <div class="productos">
+    @for (product of productos; track product.id) {
+      <app-product-card [product]="product"></app-product-card>
+    }
+  </div>
+</div>
+
+<div class="info-section" id="info">
+  <div class="container">
+    <h2>¿Por qué elegir VapeShop?</h2>
+    <p>
+      Ofrecemos los mejores productos de cigarrillos electrónicos del mercado. 
+      Calidad garantizada, envío rápido y atención al cliente excepcional. 
+      Todos nuestros productos cumplen con las normativas de seguridad vigentes.
+    </p>
+  </div>
+</div>

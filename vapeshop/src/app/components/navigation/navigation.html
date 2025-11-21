@@ -1,0 +1,11 @@
+<nav>
+  @for (item of menuItems; track item.label) {
+    <a 
+      [routerLink]="item.route" 
+      [fragment]="item.fragment"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{exact: false}">
+      {{ item.label }}
+    </a>
+  }
+</nav>

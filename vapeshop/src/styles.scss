@@ -1,0 +1,25 @@
+/* You can add global styles to this file, and also import other style files */
+
+// Variables globales SASS
+$color-primary: #667eea;
+$color-secondary: #764ba2;
+$color-dark: #333;
+$color-light: #f5f7fa;
+$border-radius: 10px;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: $color-dark;
+  background: white;
+}
+
+html {
+  scroll-behavior: smooth;
+}

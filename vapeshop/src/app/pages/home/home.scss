@@ -1,0 +1,40 @@
+$color-primary: #667eea;
+$color-light: #f5f7fa;
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.page-title {
+  text-align: center;
+  color: $color-primary;
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.info-section {
+  background: $color-light;
+  padding: 3rem 0;
+  margin-top: 3rem;
+  text-align: center;
+  
+  h2 {
+    color: $color-primary;
+    margin-bottom: 1rem;
+  }
+  
+  p {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+  }
+}

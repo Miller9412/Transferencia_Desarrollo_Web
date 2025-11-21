@@ -1,0 +1,17 @@
+nav {
+  background: #333;
+  padding: 1rem;
+  text-align: center;
+  
+  a {
+    color: white;
+    text-decoration: none;
+    margin: 0 1.5rem;
+    font-weight: bold;
+    transition: color 0.3s;
+    
+    &:hover, &.active {
+      color: #667eea;
+    }
+  }
+}

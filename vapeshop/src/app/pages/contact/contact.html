@@ -1,0 +1,159 @@
+<div class="contact-container">
+  <div class="contact-header">
+    <h1>📞 Contáctanos</h1>
+    <p>Estamos aquí para ayudarte. Envíanos tu consulta y te responderemos pronto.</p>
+  </div>
+
+  <div class="contact-content">
+    <div class="contact-info">
+      <h2>Información de Contacto</h2>
+      
+      <div class="info-item">
+        <span class="icon">📧</span>
+        <div>
+          <h3>Email</h3>
+          <p>miller9412@hotmail.com</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <span class="icon">📱</span>
+        <div>
+          <h3>Teléfono</h3>
+          <p>+57 3154138348</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <span class="icon">📍</span>
+        <div>
+          <h3>Ubicación</h3>
+          <p>Bogotá, Colombia</p>
+        </div>
+      </div>
+
+      <div class="info-item">
+        <span class="icon">🕒</span>
+        <div>
+          <h3>Horario</h3>
+          <p>Lun - Vie: 9:00 AM - 6:00 PM</p>
+          <p>Sábados: 10:00 AM - 2:00 PM</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-wrapper">
+      <h2>Envíanos un Mensaje</h2>
+      
+      @if (messageSent) {
+        <div class="success-message">
+          ✅ ¡Mensaje enviado con éxito! Te responderemos pronto.
+        </div>
+      }
+      
+      <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+          <label for="name">Nombre Completo *</label>
+          <input 
+            type="text" 
+            id="name" 
+            formControlName="name"
+            [class.is-invalid]="submitted && contactForm.get('name')?.errors"
+            placeholder="Tu nombre completo">
+          @if (submitted && contactForm.get('name')?.errors) {
+            <div class="invalid-feedback">
+              @if (contactForm.get('name')?.errors?.['required']) {
+                <span>El nombre es requerido</span>
+              }
+              @if (contactForm.get('name')?.errors?.['minlength']) {
+                <span>Mínimo 3 caracteres</span>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input 
+            type="email" 
+            id="email" 
+            formControlName="email"
+            [class.is-invalid]="submitted && contactForm.get('email')?.errors"
+            placeholder="tu@email.com">
+          @if (submitted && contactForm.get('email')?.errors) {
+            <div class="invalid-feedback">
+              @if (contactForm.get('email')?.errors?.['required']) {
+                <span>El email es requerido</span>
+              }
+              @if (contactForm.get('email')?.errors?.['email']) {
+                <span>Email inválido</span>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Teléfono *</label>
+          <input 
+            type="tel" 
+            id="phone" 
+            formControlName="phone"
+            [class.is-invalid]="submitted && contactForm.get('phone')?.errors"
+            placeholder="3001234567">
+          @if (submitted && contactForm.get('phone')?.errors) {
+            <div class="invalid-feedback">
+              @if (contactForm.get('phone')?.errors?.['required']) {
+                <span>El teléfono es requerido</span>
+              }
+              @if (contactForm.get('phone')?.errors?.['pattern']) {
+                <span>Debe tener 10 dígitos</span>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="subject">Asunto *</label>
+          <select 
+            id="subject" 
+            formControlName="subject"
+            [class.is-invalid]="submitted && contactForm.get('subject')?.errors">
+            <option value="">Selecciona un asunto</option>
+            <option value="producto">Consulta sobre productos</option>
+            <option value="pedido">Estado de pedido</option>
+            <option value="garantia">Garantía y devoluciones</option>
+            <option value="tecnico">Soporte técnico</option>
+            <option value="otro">Otro</option>
+          </select>
+          @if (submitted && contactForm.get('subject')?.errors) {
+            <div class="invalid-feedback">
+              El asunto es requerido
+            </div>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="message">Mensaje *</label>
+          <textarea 
+            id="message" 
+            formControlName="message"
+            [class.is-invalid]="submitted && contactForm.get('message')?.errors"
+            rows="5"
+            placeholder="Escribe tu mensaje aquí..."></textarea>
+          @if (submitted && contactForm.get('message')?.errors) {
+            <div class="invalid-feedback">
+              @if (contactForm.get('message')?.errors?.['required']) {
+                <span>El mensaje es requerido</span>
+              }
+              @if (contactForm.get('message')?.errors?.['minlength']) {
+                <span>Mínimo 10 caracteres</span>
+              }
+            </div>
+          }
+        </div>
+
+        <button type="submit" class="btn-submit">Enviar Mensaje</button>
+      </form>
+    </div>
+  </div>
+</div>
